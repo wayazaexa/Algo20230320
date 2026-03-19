@@ -4,19 +4,27 @@ CFLAGS=-g -Wall -Werror
 CFLAGS2=-O3 -Wall -Werror
 DEPS = 
 OBJ_CODE = 
-OBJ = $(OBJ_CODE) main.o 
+OBJ = $(OBJ_CODE) car.o main.o 
 
 
 
-GTEST = . #gtest-1.7.0/include
-#LIBGTEST = /mingw64/lib/libgtest_main.a /mingw64/lib/libgtest.a
-LIBGTEST = C:\msys64\mingw64\lib\libgtest_main.a C:\msys64\mingw64\lib\libgtest.a
-#TESTDIR = tests
+
+TEST := check.exe
+GTEST := gtest
+LIBGTEST := /usr/local/lib/libgtest_main.a /usr/local/lib/libgtest.a
+
+.PHONY: test
  
 %.o: %.c $(DEPS)
 	$(CC) -c -o $@ $< $(CFLAGS)
  
 $(PROG): $(OBJ)
 	$(CC) -o $@ $^ $(CFLAGS)
+
+$(TEST): carTests.cpp
+	g++ -o $@ $^ -Wall -Wextra -I $(GTEST) $(LIBGTEST)
+
+test: $(TEST)
+	./$(TEST)
 
 
